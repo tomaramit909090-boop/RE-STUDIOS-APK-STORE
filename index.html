@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RE APK STORE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101522;
+    color: white;
+}
+
+header {
+    background: #171f32;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #0005;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00e5ff;
+}
+
+.logo span {
+    color: white;
+}
+
+header button {
+    background: #00c9e8;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(135deg,#172b50,#10202c);
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #00e5ff;
+}
+
+.hero p {
+    color: #b9c5d6;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    outline: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 15px;
+}
+
+.search-box button {
+    padding: 14px 20px;
+    border: none;
+    background: #00d5ef;
+    border-radius: 0 8px 8px 0;
+    font-weight: bold;
+}
+
+.container {
+    padding: 25px 15px;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.category {
+    background: #202c42;
+    padding: 12px 18px;
+    border-radius: 20px;
+    color: #00e5ff;
+    cursor: pointer;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+    gap: 15px;
+}
+
+.app-card {
+    background: #1b263b;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.app-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.app-card h3 {
+    margin-bottom: 7px;
+}
+
+.app-card p {
+    color: #aab7c9;
+    font-size: 13px;
+}
+
+.download-btn {
+    background: #00c9e8;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    margin-top: 13px;
+    font-weight: bold;
+}
+
+.upload-section {
+    background: #1b263b;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.upload-section button {
+    background: #00d5ef;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+footer {
+    background: #171f32;
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+    color: #9ba9bd;
+}
+</style>
+</head>
+
+<body><!-- HERO SECTION -->
+
+<section class="hero">
+    <h1>WELCOME TO <span>RE APK STORE</span></h1>
+    <p>Discover, Upload & Download Android Apps!</p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Search your favourite APK...">
+
+        <button onclick="searchApps()">SEARCH</button>
+    </div>
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <h2 class="section-title">🔥 Categories</h2>
+
+    <div class="categories">
+        <div class="category" onclick="filterApps('All')">All</div>
+        <div class="category" onclick="filterApps('Games')">🎮 Games</div>
+        <div class="category" onclick="filterApps('Tools')">🛠️ Tools</div>
+        <div class="category" onclick="filterApps('Education')">📚 Education</div>
+        <div class="category" onclick="filterApps('Entertainment')">🎬 Entertainment</div>
+    </div>
+
+
+    <!-- APP SECTION -->
+
+    <h2 class="section-title">⭐ Popular Apps</h2>
+
+    <div class="app-grid" id="appGrid">
+
+        <div class="app-card" data-name="calculator"
+        data-category="Tools">
+            <div class="app-icon">🧮</div>
+            <h3>Calculator</h3>
+            <p>Tools • Free</p>
+            <button class="download-btn"
+            onclick="alert('APK not uploaded yet!')">
+            Download
+            </button>
+        </div>
+
+        <div class="app-card" data-name="music player"
+        data-category="Entertainment">
+            <div class="app-icon">🎵</div>
+            <h3>Music Player</h3>
+            <p>Entertainment • Free</p>
+            <button class="download-btn"
+            onclick="alert('APK not uploaded yet!')">
+            Download
+            </button>
+        </div>
+
+        <div class="app-card" data-name="study app"
+        data-category="Education">
+            <div class="app-icon">📚</div>
+            <h3>Study App</h3>
+            <p>Education • Free</p>
+            <button class="download-btn"
+            onclick="alert('APK not uploaded yet!')">
+            Download
+            </button>
+        </div>
+
+        <div class="app-card" data-name="racing game"
+        data-category="Games">
+            <div class="app-icon">🏎️</div>
+            <h3>Racing Game</h3>
+            <p>Games • Free</p>
+            <button class="download-btn"
+            onclick="alert('APK not uploaded yet!')">
+            Download
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- UPLOAD SECTION -->
+
+    <div class="upload-section">
+
+        <h2>📤 Upload Your APK</h2>
+
+        <p style="margin-top:12px;color:#b9c5d6;">
+        Share your Android applications with everyone!
+        </p>
+
+        <button onclick="document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'})">
+        UPLOAD APK
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <h3 style="color:#00e5ff;">RE APK STORE</h3>
+    <p>Made with ❤️ for Android lovers</p>
+    <p>© 2026 RE APK STORE</p>
+</footer><!-- UPLOAD FORM -->
+
+<div class="container" id="uploadSection">
+
+    <div class="upload-section">
+
+        <h2>📤 Upload Your Application</h2>
+
+        <br>
+
+        <input type="text"
+        id="appName"
+        placeholder="Enter App Name"
+        style="padding:12px;width:90%;border-radius:8px;border:none;">
+
+        <br><br>
+
+        <select id="appCategory"
+        style="padding:12px;width:90%;border-radius:8px;">
+            <option value="Games">Games</option>
+            <option value="Tools">Tools</option>
+            <option value="Education">Education</option>
+            <option value="Entertainment">Entertainment</option>
+        </select>
+
+        <br><br>
+
+        <label>Choose APK File:</label>
+
+        <br><br>
+
+        <input type="file"
+        id="apkFile"
+        accept=".apk,application/vnd.android.package-archive">
+
+        <br><br>
+
+        <label>Choose App Icon (Optional):</label>
+
+        <br><br>
+
+        <input type="file"
+        id="appIcon"
+        accept="image/png,image/jpeg,image/webp">
+
+        <br><br>
+
+        <button onclick="uploadApp()">
+            UPLOAD NOW 🚀
+        </button>
+
+        <p id="uploadMessage"
+        style="margin-top:15px;color:#00e5ff;">
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// UPLOAD APPLICATION
+
+function uploadApp() {
+
+    let name = document.getElementById("appName").value.trim();
+
+    let category = document.getElementById("appCategory").value;
+
+    let apk = document.getElementById("apkFile").files[0];
+
+    let icon = document.getElementById("appIcon").files[0];
+
+    let message = document.getElementById("uploadMessage");
+
+    if (!name || !apk) {
+        message.innerHTML = "❌ Enter app name and select APK!";
+        return;
+    }
+
+    if (!apk.name.toLowerCase().endsWith(".apk")) {
+        message.innerHTML = "❌ Please select a valid APK file!";
+        return;
+    }
+
+    if (icon && !["image/png","image/jpeg","image/webp"].includes(icon.type)) {
+        message.innerHTML = "❌ Select a valid image!";
+        return;
+    }
+
+    if (apk.size > 100 * 1024 * 1024) {
+        message.innerHTML = "❌ APK must be smaller than 100 MB!";
+        return;
+    }
+
+    if (icon && icon.size > 2 * 1024 * 1024) {
+        message.innerHTML = "❌ Icon must be smaller than 2 MB!";
+        return;
+    }
+
+    let url = URL.createObjectURL(apk);
+
+    let iconURL = icon ? URL.createObjectURL(icon) : null;
+
+    let grid = document.getElementById("appGrid");
+
+    let card = document.createElement("div");
+
+    card.className = "app-card";
+
+    card.dataset.name = name.toLowerCase();
+
+    card.dataset.category = category;
+
+    let iconElement = icon
+        ? `<img src="${iconURL}" style="width:65px;height:65px;object-fit:cover;border-radius:12px;">`
+        : "📱";
+
+    let title = document.createElement("h3");
+    title.textContent = name;
+
+    let categoryText = document.createElement("p");
+    categoryText.textContent = category + " • Uploaded";
+
+    let download = document.createElement("a");
+    download.href = url;
+    download.download = apk.name;
+    download.textContent = "Download";
+    download.className = "download-btn";
+    download.style.display = "inline-block";
+    download.style.textDecoration = "none";
+    download.style.color = "#101522";
+
+    let iconBox = document.createElement("div");
+    iconBox.className = "app-icon";
+
+    if (icon) {
+        let img = document.createElement("img");
+        img.src = iconURL;
+        img.style.width = "65px";
+        img.style.height = "65px";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "12px";
+        iconBox.appendChild(img);
+    } else {
+        iconBox.textContent = "📱";
+    }
+
+    card.appendChild(iconBox);
+    card.appendChild(title);
+    card.appendChild(categoryText);
+    card.appendChild(download);
+
+    grid.prepend(card);
+
+    message.innerHTML = "✅ App added successfully!";
+
+    document.getElementById("appName").value = "";
+    document.getElementById("apkFile").value = "";
+    document.getElementById("appIcon").value = "";
+
+}
+
+
+// SEARCH APPLICATIONS
+
+function searchApps() {
+
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    let cards = document.querySelectorAll(".app-card");
+
+    cards.forEach(card => {
+
+        let name = card.dataset.name || "";
+
+        card.style.display = name.includes(input) ? "block" : "none";
+
+    });
+
+}
+
+
+// CATEGORY FILTER
+
+function filterApps(category) {
+
+    let cards = document.querySelectorAll(".app-card");
+
+    cards.forEach(card => {
+
+        let appCategory = card.dataset.category;
+
+        if (category === "All" || appCategory === category) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+}
+
+</script><!-- STORE STATISTICS -->
+
+<section class="container">
+
+    <h2 class="section-title">📊 Store Statistics</h2>
+
+    <div class="stats">
+
+        <div class="stat-box">
+            <h2 id="appCount">4</h2>
+            <p>Total Apps</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>24/7</h2>
+            <p>Available</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>FREE</h2>
+            <p>Downloads</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="container">
+
+    <div class="info-section">
+
+        <h2>About RE APK STORE</h2>
+
+        <p>
+            Welcome to RE APK STORE!
+
+            Discover amazing Android applications,
+            explore categories and share your apps.
+
+            Our goal is to make downloading and
+            discovering apps simple.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SECURITY -->
+
+<section class="container">
+
+    <div class="info-section">
+
+        <h2>🛡️ Security Center</h2>
+
+        <p>
+            Upload only applications you own or have
+            permission to distribute.
+
+            APK files should be checked for malware
+            before being shared with other users.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="container">
+
+    <div class="info-section">
+
+        <h2>📞 Contact Us</h2>
+
+        <p>
+            Have questions or suggestions?
+            Contact the RE APK STORE team.
+        </p>
+
+        <br>
+
+        <button class="download-btn"
+        onclick="alert('Contact information coming soon!')">
+
+            CONTACT US
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2 style="color:#00e5ff;">
+        RE APK STORE
+    </h2>
+
+    <p>Explore • Upload • Download</p>
+
+    <br>
+
+    <p>© 2026 RE APK STORE</p>
+
+    <p>All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- FINAL JAVASCRIPT -->
+
+<script>
+
+function updateTotalApps() {
+
+    let total = document.querySelectorAll(
+        "#appGrid .app-card"
+    ).length;
+
+    document.getElementById("appCount").innerText = total;
+
+}
+
+updateTotalApps();
+
+</script>
+
+</body>
+</html>
